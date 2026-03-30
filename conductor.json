@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "setup": "./conductor/setup_workspace.sh",
+    "run": "./conductor/run_dev.sh --bg-all",
+    "archive": "./conductor/archive_workspace.sh"
+  },
+  "runScriptMode": "concurrent"
+}

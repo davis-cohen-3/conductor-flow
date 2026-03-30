@@ -1,0 +1,5 @@
+- Atomic commits: one logical change per commit
+- Meaningful commit messages: explain why, not just what
+- Never skip pre-commit hooks (no --no-verify)
+- Run the pre-commit-reviewer agent before committing when changes are non-trivial
+- Stage specific files, not `git add -A`

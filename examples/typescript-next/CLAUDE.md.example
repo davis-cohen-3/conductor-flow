@@ -1,0 +1,58 @@
+# My Next.js App
+
+Next.js frontend with TypeScript.
+
+## Tech Stack
+
+- **Language**: TypeScript (strict mode)
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **Testing**: Vitest + React Testing Library
+- **Linting**: ESLint + Prettier
+
+## Shell
+
+```bash
+# Run tests
+npm test
+
+# Run dev server
+npm run dev
+
+# Run linter
+npm run lint
+
+# Type check
+npx tsc --noEmit
+```
+
+## Architecture
+
+```
+Pages/App Router → Server Components → API Routes → External Services
+```
+
+- Server Components by default, Client Components only when needed (interactivity, hooks)
+- API routes for backend-for-frontend logic
+- Server Actions for form mutations
+
+## Project Structure
+
+- `app/` — App Router pages and layouts
+- `components/` — Reusable UI components
+- `lib/` — Shared utilities, API clients, types
+- `app/api/` — API route handlers
+
+## Code Standards
+
+- Strict TypeScript — no `any`, no `as` casts without justification
+- Colocate components with their pages when single-use
+- Prefer Server Components; add `"use client"` only when required
+
+## Documentation
+
+See `agent_docs/index.md` for convention docs routing table.
+
+## Learned Patterns
+
+See `learnings/patterns/` for project-specific patterns.

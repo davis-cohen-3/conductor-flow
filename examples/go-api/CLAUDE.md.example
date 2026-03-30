@@ -1,0 +1,63 @@
+# My Go API
+
+Go HTTP API service.
+
+## Tech Stack
+
+- **Language**: Go 1.22
+- **Router**: chi (or stdlib `net/http`)
+- **Database**: PostgreSQL with `pgx`
+- **Testing**: stdlib `testing` + `testify`
+- **Linting**: golangci-lint
+
+## Shell
+
+```bash
+# Run tests
+go test ./...
+
+# Run specific package tests
+go test ./internal/service/...
+
+# Run with race detector
+go test -race ./...
+
+# Start dev server
+go run cmd/server/main.go
+
+# Run linter
+golangci-lint run
+```
+
+## Architecture
+
+```
+HTTP Handlers → Services → Repositories → PostgreSQL
+```
+
+- Handlers decode HTTP, delegate to services, encode responses
+- Services contain business logic, accept interfaces
+- Repositories own all database access
+
+## Project Structure
+
+- `cmd/` — Entry points
+- `internal/handler/` — HTTP handlers
+- `internal/service/` — Business logic
+- `internal/repository/` — Data access
+- `internal/model/` — Domain types
+
+## Code Standards
+
+- Accept interfaces, return structs
+- Table-driven tests
+- Errors are values — wrap with `fmt.Errorf("...: %w", err)`
+- No `init()` functions; explicit dependency wiring in `main()`
+
+## Documentation
+
+See `agent_docs/index.md` for convention docs routing table.
+
+## Learned Patterns
+
+See `learnings/patterns/` for project-specific patterns.

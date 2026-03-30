@@ -1,0 +1,24 @@
+{
+  "layers": {
+    "api": {
+      "paths": ["src/api/"],
+      "can_import": ["core/*_manager", "core/models", "infra/"],
+      "cannot_import": ["core/dao/", "connectors/"]
+    },
+    "manager": {
+      "paths": ["src/core/*_manager.py"],
+      "can_import": ["core/dao/", "core/models", "connectors/", "infra/"],
+      "cannot_import": ["api/"]
+    },
+    "dao": {
+      "paths": ["src/core/dao/"],
+      "can_import": ["core/models", "infra/"],
+      "cannot_import": ["connectors/", "api/", "core/*_manager"]
+    },
+    "connector": {
+      "paths": ["src/connectors/"],
+      "can_import": ["core/models", "infra/"],
+      "cannot_import": ["core/dao/", "api/", "core/*_manager"]
+    }
+  }
+}

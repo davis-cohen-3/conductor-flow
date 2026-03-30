@@ -1,0 +1,16 @@
+# Personal/local settings (not shared)
+.claude/settings.local.json
+.claude/audit.log
+.claude/active_spec
+
+# Session data (ephemeral)
+learnings/raw/
+specs/*/sessions/
+specs/*/qa_debug_sessions/
+
+# OS
+.DS_Store
+
+# Environment
+.env
+.env.*

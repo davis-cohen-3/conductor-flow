@@ -1,0 +1,40 @@
+# {Project Name}
+
+{One-line description.}
+
+## Tech Stack
+
+{Languages, frameworks, key dependencies}
+
+## Architecture
+
+{System architecture: key services, how they connect, data flow}
+
+## Project Structure
+
+{Where code lives — map the top-level directories to their purpose}
+
+## Code Standards
+
+{Non-obvious conventions specific to this project}
+
+## Documentation
+
+See `agent_docs/index.md` for convention docs routing table.
+
+## Shell
+
+```bash
+# Run tests
+{command}
+
+# Start dev server
+{command}
+
+# Run linter
+{command}
+```
+
+## Learned Patterns
+
+See `learnings/patterns/` for project-specific patterns discovered over time.

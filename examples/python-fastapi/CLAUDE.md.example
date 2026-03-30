@@ -1,0 +1,70 @@
+# My FastAPI App
+
+FastAPI backend with PostgreSQL database.
+
+## Tech Stack
+
+- **Language**: Python 3.12
+- **Framework**: FastAPI
+- **Database**: PostgreSQL with SQLAlchemy + Alembic migrations
+- **Testing**: pytest
+- **Linting**: ruff
+
+## Shell
+
+```bash
+# Activate venv
+source .venv/bin/activate
+
+# Run tests
+pytest tests/ -v
+
+# Run specific test
+pytest tests/unit/test_service.py -v
+
+# Start dev server
+uvicorn app.main:app --reload --port 8000
+
+# Run linter
+ruff check src/
+
+# Run migrations
+alembic upgrade head
+```
+
+## Architecture
+
+```
+React Frontend → FastAPI Backend → PostgreSQL
+```
+
+**Backend layers:** Routes → Services → Repositories → PostgreSQL
+- Routes: HTTP handlers, thin delegation only
+- Services: Business logic, validation, orchestration
+- Repositories: Database queries, data access
+- Never skip layers
+
+## Project Structure
+
+- `app/routes/` — HTTP handlers
+- `app/services/` — Business logic
+- `app/repositories/` — Database queries, data access
+- `app/models/` — SQLAlchemy models
+- `app/schemas/` — Pydantic request/response schemas
+- `tests/` — Unit and integration tests
+- `alembic/` — Database migrations
+
+## Code Standards
+
+- Type hints on all function signatures
+- Pydantic models for all request/response schemas
+- Dependency injection via FastAPI `Depends()`
+- Async handlers where possible
+
+## Documentation
+
+See `agent_docs/index.md` for convention docs routing table.
+
+## Learned Patterns
+
+See `learnings/patterns/` for project-specific patterns.
